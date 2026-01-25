@@ -1,18 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
+
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RuffleDoritoRanch</title>
     <link rel="icon" type="image/x-icon" href="misc/favicon.ico">
     <style>
+
+        .image-border {
+            border: 1px solid #3a3a3a; /* Width, style, and color */
+        }
+
+
+        h3 {
+            font-weight: normal;
+        }
+
+        .item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item img {
+            width: 50%;
+            height: 300px;          /* SAME height for all */
+            object-fit: cover;     /* crops instead of stretching */
+            display: block;
+        }
+
+        #gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .item img {
+            width: 100%;
+            display: block;
+        }
+
+        .item h1 {
+            margin-top: 12px;
+        }
+        </style>
+
+    <style>
         body {
             margin: 0;
             padding: 0;
-            background-image: url('home/splash.png');  /* Your custom illustration */
-            background-repeat: no-repeat;         /* Prevents tiling */
-            background-position: center top;      /* Adjust based on composition */
-            background-size: cover;             /* Keeps full image in view */
+            min-height: 200vh; /* makes page scrollable */
+        }
+
+        /* Bottom fixed image */
+        .bottom-image {
+            bottom: 0;
+            left: 0;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            z-index: 1;           /* behind header, above body */
+            pointer-events: none; /* clicks pass through */
         }
 
         header {
@@ -35,22 +84,17 @@
         .home {
             padding: 40px;
         }
-
-        .home-content h1 {
-            font-size: 2em;
-        }
     </style>
 </head>
 <body>
+
     <header>
-        <!-- Logo -->
         <a href="index.html" class="logo">
             <img src="misc/logo.png" alt="Jaden Bae Logo">
         </a>
 
-        <!-- Navigation -->
         <nav>
-            <a href="index.html" class="active">HOME</a>
+            <a href="index.html">HOME</a>
             <a href="3d.html">3D</a>
             <a href="roblox.html">ROBLOX</a>
             <a href="concept.html">CONCEPT</a>
@@ -59,10 +103,58 @@
         </nav>
     </header>
 
+    <!-- Bottom image -->
+    <img src="home/splash.png" alt="Background Art" class="bottom-image">
+
     <section class="home">
         <div class="home-content">
-            <h1> </h1> <!-- text here-->
+            <h1>Projects</h1>
+            <!-- Gallery container -->
+            <div id="gallery"></div>
+
         </div>
     </section>
+
+    <!-- JavaScript AFTER gallery exists -->
+    <script>
+        const projects = [
+            {
+                title: "Maya Animation",
+                image: "3d/Avocado.png",
+                page: "3d.html",
+                target: "maya-animation"   // section ID
+            },
+            {
+                title: "Loan Shark",
+                image: "concept/finalillustration.png",
+                page: "concept.html",
+                target: "img1"             // image anchor
+            },
+        ];
+
+        const gallery = document.getElementById("gallery");
+
+        projects.forEach(project => {
+            const item = document.createElement("div");
+            item.className = "item";
+
+            // Build link intelligently
+            let href = project.page;
+            if (project.target) {
+                href += `#${project.target}`;
+            }
+
+            item.innerHTML = `
+                <a href="${href}" class="project-link">
+                    <img src="${project.image}" alt="${project.title}" class="image-border">
+                </a>
+                <h3>${project.title}</h3>
+            `;
+
+            gallery.appendChild(item);
+        });
+    </script>
+
 </body>
+
 </html>

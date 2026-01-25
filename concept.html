@@ -87,5 +87,15 @@
             </h1> <!-- text here-->
         </div>
     </section>
+
+    <script>
+    window.addEventListener("load", () => {
+        if (location.hash === "#img5") {
+            const images = document.querySelectorAll("#gallery img");
+            images[5]?.scrollIntoView({ behavior: "smooth" });
+        }
+    });
+    </script>
+
 </body>
 </html>
