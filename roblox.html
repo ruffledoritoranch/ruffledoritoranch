@@ -58,9 +58,29 @@
     <section class="home">
         <div class="home-content">
             <h1> 
-                <iframe allow="fullscreen;" width="1250"
-                    src="https://www.youtube.com/embed/NjWgrIL3E48">
-                </iframe>
+                <style>
+                    .video-container {
+                    position: relative;
+                    width: 100%;
+                    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+                    height: 0;
+                    }
+                    .video-container iframe {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    }
+                    </style>
+
+                    <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/NjWgrIL3E48"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                    </div>
 
             </h1>
         </div>
