@@ -3,25 +3,43 @@
 
 
 <head>
+    <meta name="color-scheme" content="light dark">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RuffleDoritoRanch</title>
     <link rel="icon" type="image/x-icon" href="misc/favicon.ico">
     <style>
-        :root {
-            color-scheme: light;
+        /* Light mode (default) */
+        body {
+        background-color: white;
+        color: black;
+        font-family: Helvetica, Arial, sans-serif;
         }
 
-        html, body {
-            background-color: #ffffff;
-            color: #000000;
+        /* Dark mode – system controlled */
+        @media (prefers-color-scheme: dark) {
+        body {
+            background-color: #111;
+            color: #eee;
+        }
+
+        nav a {
+            color: #eee;
+        }
+
+        .logo img {
+            filter: invert(1);
+        }
+
+        .bottom-image{
+            filter: invert(1);
+        }
         }
 
 
-        .image-border {
-            border: 1px solid #3a3a3a; /* Width, style, and color */
+        body {
+            font-family: Helvetica, Arial, sans-serif;
         }
-
 
         h3 {
             font-weight: normal;
@@ -84,24 +102,27 @@
             height: 50px;
         }
 
+        
         nav a {
             margin-left: 20px;
             text-decoration: none;
-            color: black;
         }
 
         .home {
+            margin-top: -50vh;
+            position: relative;
+            z-index: 2;
+
             padding: 40px;
         }
     </style>
 </head>
-<body>
 
+<body>
     <header>
         <a href="index.html" class="logo">
             <img src="misc/logo.png" alt="Jaden Bae Logo">
         </a>
-
         <nav>
             <a href="index.html">HOME</a>
             <a href="3d.html">3D</a>
@@ -113,7 +134,7 @@
     </header>
 
     <!-- Bottom image -->
-    <img src="home/splash.png" alt="Background Art" class="bottom-image">
+    <img src="home/splashart.png" alt="Background Art" class="bottom-image">
 
     <section class="home">
         <div class="home-content">
@@ -161,7 +182,7 @@
 
             item.innerHTML = `
                 <a href="${href}" class="project-link">
-                    <img src="${project.image}" alt="${project.title}" class="image-border">
+                    <img src="${project.image}" alt="${project.title}">
                 </a>
                 <h3>${project.title}</h3>
             `;

@@ -6,15 +6,34 @@
     <title>RuffleDoritoRanch</title>
     <link rel="icon" type="image/x-icon" href="misc/favicon.ico">
     <style>
-        :root {
-            color-scheme: light;
+        /* Light mode (default) */
+        body {
+        background-color: white;
+        color: black;
+        font-family: Helvetica, Arial, sans-serif;
         }
 
-        html, body {
-            background-color: #ffffff;
-            color: #000000;
+        /* Dark mode – system controlled */
+        @media (prefers-color-scheme: dark) {
+        body {
+            background-color: #111;
+            color: #eee;
         }
-        
+
+        nav a {
+            color: #eee;
+        }
+
+        .logo img {
+            filter: invert(1);
+        }
+        }
+
+
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+        }
+
         body {
             margin: 0;
             padding: 0;
@@ -39,7 +58,6 @@
         nav a {
             margin-left: 20px;
             text-decoration: none;
-            color: black;
         }
 
         .home {
