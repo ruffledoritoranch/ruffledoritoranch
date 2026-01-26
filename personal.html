@@ -34,20 +34,10 @@
             color: #000000;
         }
         }
-        
+
 
         body {
             font-family: Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-            background-image: url('personal/splash.png');  /* Your custom illustration */
-            background-repeat: no-repeat;         /* Prevents tiling */
-            background-position: center top;      /* Adjust based on composition */
-            background-size: cover;             /* Keeps full image in view */
-        
         }
 
         header {
@@ -73,6 +63,18 @@
         .home-content h1 {
             font-size: 2em;
         }
+
+        /* Bottom fixed image */
+        .bottom-image {
+            bottom: 0;
+            left: 0;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            z-index: 1;           /* behind header, above body */
+            pointer-events: none; /* clicks pass through */
+        }
+
     </style>
 </head>
 <body>
@@ -93,9 +95,20 @@
         </nav>
     </header>
 
+    <img src="personal/splash.png" alt="Background Art" class="bottom-image">
+
+
+
     <section class="home">
         <div class="home-content">
-            <h1> </h1> <!-- text here-->
+            <section id="processing">
+                <h1>
+                    <img src="personal/play.gif" alt="gif" class="bottom-image">
+
+                </h1> 
+            </section>
+
+            
         </div>
     </section>
 </body>

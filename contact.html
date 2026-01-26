@@ -30,10 +30,6 @@
             filter: invert(1);
         }
 
-        .right-image{
-            filter: invert(1);
-        }
-
         .social-icon-img{
             filter: invert(1);
         }
@@ -45,8 +41,13 @@
         nav a {
             color: #000000;
         }
-        }
         
+        .bottom-image{
+            filter: invert(1);
+        }
+
+        }
+
 
 
         body {
@@ -71,6 +72,17 @@
         nav a {
             margin-left: 20px;
             text-decoration: none;
+        }
+
+        /* Bottom fixed image */
+        .bottom-image {
+            bottom: 0;
+            left: 0;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            z-index: 1;           /* behind header, above body */
+            pointer-events: none; /* clicks pass through */
         }
 
         .home {
@@ -101,28 +113,6 @@
     </header>
 
     <section class="home">
-        <div class="container">
-        <img src="misc/doodle.png" class="right-image">
-
-        <style>
-        .right-image {
-        width: 300px;   /* change this */
-        height: auto;   /* keeps proportions */
-        }
-        </style>
-        </div>
-
-        <style>
-        .container {
-        position: relative;
-        }
-
-        .right-image {
-        position: absolute;
-        right: 0;
-        top: 0;
-        }
-        </style>
 
         <div class="home-content">
             <h1> Hi! I am Jaden Bae! </h1> <!-- text here-->
@@ -170,5 +160,10 @@
             </a>
         </div>
     </section>
+
+
+    <!-- Bottom image -->
+    <img src="home/splashart.png" alt="Background Art" class="bottom-image">
+
 </body>
 </html>
