@@ -68,6 +68,57 @@
         .home-content h1 {
             font-size: 2em;
         }
+
+        .half-image {
+            bottom: 0;
+            left: 0;
+            margin: 0;
+            padding: 0;
+            width: 50%;
+            z-index: 1;           /* behind header, above body */
+            pointer-events: none; /* clicks pass through */
+        }
+
+        .image-row {
+            display: flex;
+            width: 100%;
+            gap: 10px; /* space between images */
+        }
+
+
+        .gif-layout {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        }
+
+        .left-gif {
+        width: 50%;
+        object-fit: contain;
+        }
+
+        .right-grid {
+        width: 50%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 10px;
+        }
+
+        .vid4-grid {
+        width: 50%;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        gap: 10px;
+        }
+
+        .right-grid img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        }
+
     </style>
 </head>
 <body>
@@ -110,6 +161,109 @@
 
                     <div class="video-container">
                         <iframe src="https://www.youtube.com/embed/5mnzPwm5ys0"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <h1>CTAN 452 MAYA animation</h1>
+
+                    <p>
+                        I utilized Maya and Adobe Substance Painter to create model, rig and UV mapped the character.
+                    </p>
+
+                    <p>
+                        After, I modeled background and gave them texture. I animated and rendered using Arnold renderer in Maya.
+                    </p>
+
+                    <div class="image-row">
+                        <img src="3d/render.jpg" alt="detail" class="half-image">
+                        <img src="3d/render1.jpg" alt="detail" class="half-image">
+                    </div>
+
+
+                    <h2>Avocado Modeling / Texturing Process</h2>
+
+                    <p>
+                        I low-poly modeled the character, then shaded smooth.
+                    </p>
+
+                    <p>
+                        After, I UV mapped and created avocado texture using Substance Painter.
+                    </p>
+
+
+                    <div class="gif-layout">
+                    <img src="3d/render/Final.gif" class="left-gif" loading="lazy">
+
+                    <div class="right-grid">
+                        <img src="3d/render/Wire.gif" loading="lazy">
+                        <img src="3d/render/Poly.gif" loading="lazy">
+                        <img src="3d/render/Shade.gif" loading="lazy">
+                        <img src="3d/render/Colored.gif" loading="lazy">
+                    </div>
+                    </div>
+
+                    <h2>Concept Art</h2>
+
+                    <p>
+                        Below are concept arts for the character.
+                    </p>
+
+                    <img src="3d/concept.png" class = "half-image"/>
+
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+                    <br>
+
+                    <h1>Interactable Props</h1>
+
+                    <p>
+                        I utilized Blender to model my game-ready props. I UV mapped and created texture in Blender, then imported to Roblox Studio.
+                    </p>
+
+                    <p>
+                        After, I programmed various effects such as movement, ghost trail / color changes when the props are interacted with players.
+                    </p>
+
+                    <p>
+                        They are part of my personal escape room project in Roblox. Sound effects are not mine.
+                    </p>
+
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/OeuE6Dbt9E4"
+                            frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <br>
+                    <br>
+
+                    <div class="gif-layout">
+                    <div class="right-grid">
+                        <img src="3d/props/Screenshot (125).png" />
+                        <img src="3d/props/Screenshot (118).png" />
+                        <img src="3d/props/Screenshot (120).png" />
+                        <img src="3d/props/Screenshot (122).png" />
+                    </div>
+                    
+
+                    <img src="3d/props/Screenshot (119).png" class="left-gif" />
+                    </div>
+                    </div>
+                    
+                    <h1>Simple Animations</h1>
+
+                    <p>
+                        Below are collection of my blender animation.
+                    </p>
+
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/p3oJTILtrhU"
                             frameborder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowfullscreen>
