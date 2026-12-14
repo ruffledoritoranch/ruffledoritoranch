@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-
-
 <head>
     <meta name="color-scheme" content="light dark">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>RuffleDoritoRanch</title>
+
     <meta property="og:title" content="Jaden Bae">
     <meta property="og:description" content="Portfolio">
     <meta property="og:image" content="https://ruffledoritoranch.github.io/ruffledoritoranch/misc/banner.png">
@@ -14,44 +14,131 @@
     <meta property="og:type" content="website">
 
     <link rel="icon" type="image/x-icon" href="misc/favicon.ico">
+
     <style>
-        /* Light mode (default) */
         body {
-        background-color: white;
-        color: black;
-        font-family: Helvetica, Arial, sans-serif;
-        }
-
-        /* Dark mode – system controlled */
-        @media (prefers-color-scheme: dark) {
-        body {
-            background-color: #111;
-            color: #eee;
-        }
-
-        nav a {
-            color: #eee;
-        }
-
-        .logo img {
-            filter: invert(1);
-        }
-
-        
-        }
-
-        @media (prefers-color-scheme: light) {
-        nav a {
-            color: #000000;
-        }
-        }
-
-
-
-        body {
+            margin: 0;
+            padding: 0;
+            min-height: 120vh;
+            background-color: white;
+            color: black;
             font-family: Helvetica, Arial, sans-serif;
         }
 
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #111;
+                color: #eee;
+            }
+        }
+
+        /* Title and navigation */
+        header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 16px 24px;
+        }
+
+        .details {
+            margin: 0 0 20px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .site-title {
+            margin: 0 0 10px;
+            font-size: 34px;
+            letter-spacing: 5px;
+            text-align: center;
+        }
+
+        header a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .menu > li {
+            position: relative;
+        }
+
+        .menu > li > a,
+        .menu-button {
+            display: block;
+            padding: 10px 0;
+            font: inherit;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .menu-button {
+            border: 0;
+            background: none;
+            cursor: pointer;
+        }
+
+        /* Dropdown menus */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            min-width: 230px;
+            width: max-content;
+            max-width: calc(100vw - 32px);
+            box-sizing: border-box;
+            margin: 0;
+            padding: 8px 0;
+            list-style: none;
+            background-color: white;
+            color: black;
+        }
+
+        .dropdown[hidden] {
+            display: none;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 10px 16px;
+        }
+
+        .dropdown a:hover,
+        .dropdown a:focus-visible {
+            text-decoration: underline;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .dropdown {
+                background-color: #111;
+                color: #eee;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu {
+                gap: 24px;
+            }
+
+            .dropdown {
+                min-width: 190px;
+                width: 220px;
+            }
+        }
+
+        /* Existing gallery styles */
         h3 {
             font-weight: normal;
         }
@@ -62,9 +149,9 @@
         }
 
         .item img {
-            width: 50%;
-            height: 450px;          /* SAME height for all */
-            object-fit: cover;     /* crops instead of stretching */
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
             display: block;
         }
 
@@ -80,173 +167,274 @@
             gap: 40px;
         }
 
-
-        .item img {
-            width: 100%;
-            display: block;
-        }
-
         .item h1 {
             margin-top: 12px;
         }
-        </style>
 
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            min-height: 200vh; /* makes page scrollable */
-        }
-
-        /* Bottom fixed image */
         .bottom-image {
             bottom: 0;
             left: 0;
             margin: 0;
             padding: 0;
             width: 100%;
-            z-index: 1;           /* behind header, above body */
-            pointer-events: none; /* clicks pass through */
-        }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px;
-        }
-
-        .logo img {
-            height: 50px;
-        }
-
-        
-        nav a {
-            margin-left: 20px;
-            text-decoration: none;
+            z-index: 1;
+            pointer-events: none;
         }
 
         .home {
             z-index: 2;
-
             padding: 40px;
+        }
+
+        body {
+            min-height: 120vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 30px 16px;
+            font-size: 14px;
         }
     </style>
 </head>
 
 <body>
     <header>
-        <a href="index.html" class="logo">
-            <img src="misc/logo.png" alt="Jaden Bae Logo">
-        </a>
-        <nav>
-            <a href="index.html">HOME</a>
-            <a href="contact.html">ABOUT</a>
+        <h1 class="site-title">
+            <a href="index.html">JADEN BAE</a>
+        </h1>
+
+        <h3 class="details">
+            Visual Development and Game Concept Art
+        </h3>
+
+        <nav aria-label="Main navigation">
+            <ul class="menu">
+                <li>
+                    <a href="index.html" aria-current="page">Home</a>
+                </li>
+
+                <li class="has-dropdown">
+                    <button
+                        class="menu-button"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="visdev-menu"
+                    >
+                        Visdev
+                    </button>
+
+                    <ul id="visdev-menu" class="dropdown" hidden></ul>
+                </li>
+
+                <li class="has-dropdown">
+                    <button
+                        class="menu-button"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="misc-menu"
+                    >
+                        Misc
+                    </button>
+
+                    <ul id="misc-menu" class="dropdown" hidden></ul>
+                </li>
+
+                <li>
+                    <a href="contact.html">About</a>
+                </li>
+            </ul>
         </nav>
     </header>
 
+    <img
+        src="concept/finalillustration.png"
+        alt="Background Art"
+        class="bottom-image"
+    >
 
-    <section class="home">
-        <div class="home-content">
-            <h1>Visdev Projects</h1>
-            <!-- Gallery container -->
-            <div id="visdev"></div>
+    <footer>
+        © 2026 Jaden Bae. All rights reserved.
+    </footer>
 
-            <div style="margin-bottom: 80px;"></div>
-
-            <h1>Misc. Projects</h1>
-            <!-- Gallery container -->
-            <div id="miscvisdev"></div>
-
-        </div>
-    </section>
-
-    <!-- JavaScript AFTER gallery exists : Visdev -->
     <script>
+        // This list controls both gallery cards and dropdown links.
         const projects = [
-
             {
                 title: "Capital Financial Services",
                 image: "concept/finalillustration.png",
                 page: "concept.html",
-                target: "img1",             // image anchor
+                target: "img1",
                 container: "visdev"
             },
-
-
             {
                 title: "Sperm Racing - Triathlon",
                 image: "Triathlon/Banner.png",
                 page: "concept.html",
-                target: "img1",             // image anchor
+                target: "img1",
                 container: "visdev"
             },
-
             {
                 title: "Other Worldbuilding Projects",
                 image: "OurSummer/Banner.png",
                 page: "concept.html",
-                target: "img1",             // image anchor
+                target: "img1",
                 container: "visdev"
             },
-
-            
-
-
             {
                 title: "MAYA 3D Lighting",
                 image: "Lighting/Banner.jpg",
                 page: "roblox.html",
                 container: "miscvisdev"
             },
-
             {
                 title: "Escape Together",
                 image: "Escape/banner.png",
                 page: "3d.html",
-                target: "maya-animation",   // section ID
+                target: "maya-animation",
                 container: "miscvisdev"
             },
-            
-            
             {
                 title: "Java: Underworld's Beatboxing",
                 image: "personal/ubbanner.png",
                 page: "personal.html",
                 target: "processing",
                 container: "miscvisdev"
-            },
-
-            
+            }
         ];
 
-        const gallery = document.getElementById("gallery");
+        const projectMenus = {
+            visdev: document.getElementById("visdev-menu"),
+            miscvisdev: document.getElementById("misc-menu")
+        };
 
         projects.forEach(project => {
-            const gallery = document.getElementById(project.container);
-            if (!gallery) return;
-
-            const item = document.createElement("div");
-            item.className = "item";
-
             const href = project.target
                 ? `${project.page}#${project.target}`
                 : project.page;
 
-            item.innerHTML = `
-                <a href="${href}" class="project-link">
-                    <img src="${project.image}" alt="${project.title}">
-                </a>
-                <h3>${project.title}</h3>
-            `;
+            // Create gallery card.
+            const gallery = document.getElementById(project.container);
 
-            gallery.appendChild(item);
+            if (gallery) {
+                const item = document.createElement("div");
+                item.className = "item";
+
+                const link = document.createElement("a");
+                link.href = href;
+                link.className = "project-link";
+
+                const image = document.createElement("img");
+                image.src = project.image;
+                image.alt = project.title;
+
+                link.appendChild(image);
+
+                const title = document.createElement("h3");
+                title.textContent = project.title;
+
+                item.append(link, title);
+                gallery.appendChild(item);
+            }
+
+            // Create corresponding dropdown link.
+            const menu = projectMenus[project.container];
+
+            if (menu) {
+                const entry = document.createElement("li");
+                const link = document.createElement("a");
+
+                link.href = href;
+                link.textContent = project.title;
+
+                entry.appendChild(link);
+                menu.appendChild(entry);
+            }
+        });
+
+        // Dropdown interactions.
+        const dropdowns = [
+            ...document.querySelectorAll(".has-dropdown")
+        ];
+
+        function setOpen(item, open) {
+            item.querySelector("button").setAttribute(
+                "aria-expanded",
+                String(open)
+            );
+
+            item.querySelector(".dropdown").hidden = !open;
+        }
+
+        function closeAll() {
+            dropdowns.forEach(item => setOpen(item, false));
+        }
+
+        dropdowns.forEach(item => {
+            const button = item.querySelector("button");
+
+            // Click or tap to toggle.
+            button.addEventListener("click", () => {
+                const open =
+                    button.getAttribute("aria-expanded") !== "true";
+
+                closeAll();
+                setOpen(item, open);
+            });
+
+            // Hover to open.
+            item.addEventListener("pointerenter", event => {
+                if (event.pointerType === "mouse") {
+                    closeAll();
+                    setOpen(item, true);
+                }
+            });
+
+            // Close when the pointer leaves the entire dropdown.
+            item.addEventListener("pointerleave", event => {
+                if (
+                    event.pointerType === "mouse" &&
+                    !item.contains(document.activeElement)
+                ) {
+                    setOpen(item, false);
+                }
+            });
+
+            // Close when keyboard focus leaves.
+            item.addEventListener("focusout", event => {
+                if (!item.contains(event.relatedTarget)) {
+                    setOpen(item, false);
+                }
+            });
+
+            item.addEventListener("keydown", event => {
+                if (event.key === "Escape") {
+                    button.focus();
+                    setOpen(item, false);
+                }
+
+                if (
+                    event.key === "ArrowDown" &&
+                    event.target === button
+                ) {
+                    event.preventDefault();
+                    closeAll();
+                    setOpen(item, true);
+
+                    item.querySelector(".dropdown a")?.focus();
+                }
+            });
+        });
+
+        // Clicking outside closes any open dropdown.
+        document.addEventListener("click", event => {
+            if (!event.target.closest(".has-dropdown")) {
+                closeAll();
+            }
         });
     </script>
-
-
-
-
 </body>
-
 </html>
