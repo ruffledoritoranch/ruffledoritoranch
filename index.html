@@ -68,11 +68,18 @@
             display: block;
         }
 
-        #gallery {
+        #visdev {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(600px, 1fr));
+            gap: 40px;
+        }
+
+        #miscvisdev {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 40px;
         }
+
 
         .item img {
             width: 100%;
@@ -134,11 +141,7 @@
         </a>
         <nav>
             <a href="index.html">HOME</a>
-            <a href="3d.html">3D</a>
-            <a href="roblox.html">ROBLOX</a>
-            <a href="concept.html">CONCEPT</a>
-            <a href="personal.html">PERSONAL</a>
-            <a href="contact.html">CONTACT</a>
+            <a href="contact.html">ABOUT</a>
         </nav>
     </header>
 
@@ -148,54 +151,92 @@
 
     <section class="home">
         <div class="home-content">
-            <h1>Projects</h1>
+            <h1>Visdev Projects</h1>
             <!-- Gallery container -->
-            <div id="gallery"></div>
+            <div id="visdev"></div>
+
+            <div style="margin-bottom: 80px;"></div>
+
+            <h1>Misc. Projects</h1>
+            <!-- Gallery container -->
+            <div id="miscvisdev"></div>
 
         </div>
     </section>
 
-    <!-- JavaScript AFTER gallery exists -->
+    <!-- JavaScript AFTER gallery exists : Visdev -->
     <script>
         const projects = [
+
             {
-                title: "MAYA 3D Animation",
-                image: "3d/Avocado.png",
-                page: "3d.html",
-                target: "maya-animation"   // section ID
-            },
-            {
-                title: "Visual Developments",
+                title: "Capital Financial Services",
                 image: "concept/finalillustration.png",
                 page: "concept.html",
-                target: "img1"             // image anchor
+                target: "img1",             // image anchor
+                container: "visdev"
             },
+
+
+            {
+                title: "Sperm Racing - Triathlon",
+                image: "Triathlon/Banner.png",
+                page: "concept.html",
+                target: "img1",             // image anchor
+                container: "visdev"
+            },
+
+            {
+                title: "Our Summer",
+                image: "OurSummer/Banner.png",
+                page: "concept.html",
+                target: "img1",             // image anchor
+                container: "visdev"
+            },
+
+            
+
+
+
+
+            {
+                title: "Micro Worldbuilding Projects",
+                image: "worldbuilding/Banner.png",
+                page: "roblox.html",
+                container: "miscvisdev"
+            },
+
+            {
+                title: "Escape Together",
+                image: "Escape/Banner.png",
+                page: "3d.html",
+                target: "maya-animation",   // section ID
+                container: "miscvisdev"
+            },
+            
             
             {
                 title: "Java: Underworld's Beatboxing",
                 image: "personal/ubbanner.png",
                 page: "personal.html",
-                target: "processing"
+                target: "processing",
+                container: "miscvisdev"
             },
 
-            {
-                title: "Success Math: Game Show",
-                image: "roblox/smbanner.png",
-                page: "roblox.html",
-            },
+            
         ];
 
         const gallery = document.getElementById("gallery");
 
         projects.forEach(project => {
+            const gallery = document.getElementById(project.container);
+            if (!gallery) return;
+
             const item = document.createElement("div");
             item.className = "item";
 
-            // Build link intelligently
-            let href = project.page;
-            if (project.target) {
-                href += `#${project.target}`;
-            }
+            const href = project.target
+                ? `${project.page}#${project.target}`
+                : project.page;
 
             item.innerHTML = `
                 <a href="${href}" class="project-link">
@@ -207,6 +248,9 @@
             gallery.appendChild(item);
         });
     </script>
+
+
+
 
 </body>
 
