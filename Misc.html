@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- EDIT: Browser tab title for this page. -->
+    <title>Page Title — Jaden Bae</title>
+    <link rel="icon" href="misc/favicon.ico">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            color-scheme: dark;
+            scrollbar-gutter: stable;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #111;
+            color: #eee;
+            font-family: Helvetica, Arial, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Shared header: matches index.html. */
+        header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 16px 24px;
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 16px;
+        }
+
+        .site-title {
+            margin: 0 0 10px;
+            line-height: 0;
+
+        }
+
+        .site-title a {
+            display: block;
+        }
+
+        .site-title img {
+            display: block;
+            width: 300px;
+            max-width: calc(100vw - 32px);
+            height: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        .details {
+            margin: 0 0 20px;
+            font-size: 12px;
+            font-weight: normal;
+            letter-spacing: 2px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .menu > li {
+            position: relative;
+        }
+
+        .menu > li > a,
+        .menu-button {
+            display: block;
+            padding: 10px 0;
+            border: none;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .menu > li > a:hover,
+        .menu-button:hover {
+            color: #aaa;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: max-content;
+            min-width: 230px;
+            max-width: calc(100vw - 32px);
+            margin: 0;
+            padding: 8px 0;
+            list-style: none;
+            background: #111;
+            color: #eee;
+        }
+
+        .dropdown[hidden] {
+            display: none;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 12px 16px;
+            font-size: 14px;
+        }
+
+        .dropdown a:hover,
+        .dropdown a:focus-visible {
+            text-decoration: underline;
+        }
+
+
+
+        /* Centered content area, with left-aligned contents */
+        .content {
+            flex: 1;
+            width: calc(100% - 64px);
+            max-width: 140vh;
+            margin: 0 auto;
+            padding: 48px 0 80px;
+            text-align: left;
+        }
+
+        .project {
+            margin-bottom: 72px;
+            scroll-margin-top: 32px;
+        }
+
+        .project:last-child {
+            margin-bottom: 0;
+        }
+
+        .project h1 {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 0.67em 0;
+        }
+
+        .project h2 {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0.83em 0;
+        }
+
+        .project h3 {
+            font-size: 1.17em;
+            font-weight: bold;
+            margin: 1em 0;
+        }
+
+        .project p {
+            max-width: 700px;
+            margin: 0 0 28px;
+            color: #bbb;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .art-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        .art-grid img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Replace these sample blocks with your images */
+        .placeholder {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 16 / 9;
+            padding: 24px;
+            background: #252525;
+            color: #888;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        footer {
+            padding: 30px 16px;
+            color: #888;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .site-title img {
+                width: 250px;
+            }
+
+            .details {
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
+
+            .menu {
+                gap: 24px;
+                font-size: 14px;
+            }
+
+            .dropdown {
+                min-width: 180px;
+            }
+
+            .content {
+                width: calc(100% - 32px);
+                padding-top: 32px;
+            }
+
+            .project h2 {
+                font-size: 24px;
+            }
+
+            .art-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .art-gridnew {
+            padding: 30px 0px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            align-items: start;
+        }
+
+        .art-gridnew img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .youtube-video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+        }
+
+        .youtube-video iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+
+
+    </style>
+</head>
+
+<body>
+    <!-- SHARED HEADER: Keep labels, links, and header styles consistent across pages.
+         Main links open pages. A #fragment targets a matching id on that page.
+         Edit the dropdown links below when you add or rename project sections. -->
+    <header>
+        <h1 class="site-title">
+            <a href="index.html">
+                <img src="misc/logo.png" alt="Jaden Bae">
+            </a>
+        </h1>
+
+        <p class="details">
+            Visual Development and Illustration
+        </p>
+
+        <nav aria-label="Main navigation">
+            <ul class="menu">
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li class="has-dropdown">
+                    <a
+                        class="menu-button"
+                        href="concept.html"
+                        aria-expanded="false"
+                        aria-controls="visdev-menu"
+                    >
+                        Projects
+                    </a>
+
+                    <ul id="visdev-menu" class="dropdown" hidden>
+                        <li>
+                            <a href="concept.html#capital">Capital Financial Services</a>
+                        </li>
+                        <li>
+                            <a href="concept.html#triathlon">Sperm Racing - Triathlon</a>
+                        </li>
+                        <li>
+                            <a href="concept.html#worldbuilding">Other Worldbuilding Projects</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="has-dropdown">
+                    <a
+                        class="menu-button"
+                        href="misc.html"
+                        aria-expanded="false"
+                        aria-controls="misc-menu"
+                    >
+                        Misc
+                    </a>
+
+                    <ul id="misc-menu" class="dropdown" hidden>
+                        <li><a href="misc.html#lighting">MAYA 3D Lighting</a></li>
+                        <li><a href="misc.html#etc games">Etc Games</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="contact.html">About</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- PAGE CONTENT: Replace or duplicate these project sections.
+         EDIT: Each section id must match its dropdown link fragment.
+         Example: concept.html#project-one points to id="project-one" in concept.html. -->
+    <main class="content">
+        <section class="project" id="lighting">
+            <h1>3D LIGHTING</h1>
+
+            <p>
+                Utilized various assets / animations to light stills and animated scenes in Maya.
+                <br>
+                Study of lighting practices: Key, Fill, Rim, Etc to direct audiences' eye.
+            </p>
+
+            <div class="art-grid">
+                <img
+                    class="full-width"
+                    src="Lighting/Banner.jpg"
+                    alt="Final environment illustration"
+                >
+
+                <div class="youtube-video">
+                    <iframe
+                        src="https://www.youtube.com/embed/-XmpKiTs2Z4"
+                        title="YouTube video"
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+
+            <p>
+                For lighting sequence, used atomophere to put focus on character / environment props.
+            </p>
+
+        </section>
+
+        <section class="project" id="etc games">
+            <h1>ETC GAMES</h1>
+
+            <p>
+                Collection of random games / their assets / production visual I made. Personal Projects.
+            </p>
+        </section>
+
+        <section class="project" id="escape">
+            <h2>ESCAPE TOGETHER: ESCAPE FROM CURSED HIGH SCHOOL</h2>
+
+            <p>
+                Game with various escape room themes.<br>
+                For this one: Group of teen escape from elite preparatory public high school in Manhattan that is cursed with academic pressure and plagued with expectations.
+                <br> Each year they take school wide test that impacts their academic standing. Four decides to escape the school.
+                <br> Visuals / sample splash art done for personal game I released on Roblox.
+            </p>
+
+            <div class="art-grid">
+                <img
+                    class="full-width"
+                    src="Escape/Vis.png"
+                    alt="Final environment illustration"
+                >
+
+
+                <img
+                    class="full-width"
+                    src="Escape/Process1.png"
+                    alt="Final environment illustration"
+                >
+
+                <img
+                    class="full-width"
+                    src="Escape/1Ordinary.png"
+                    alt="Final environment illustration"
+                >
+
+                <img
+                    class="full-width"
+                    src="Escape/lineup.png"
+                    alt="Final environment illustration"
+                >
+                
+            </div>
+
+            <div class="art-gridnew">
+                <img src="Escape/Chelltranscript.png" alt="Artwork 1">
+                <img src="Escape/roberttranscript.png" alt="Artwork 2">
+                <img src="Escape/IsabellaTranscript.png" alt="Artwork 2">
+            </div>
+
+            <div class="art-grid">
+                <img src="Escape/Isabella.png" alt="Artwork 1">
+                <img src="Escape/screendisplay.png" alt="Artwork 1">
+            </div>
+
+            <div class="art-gridnew">
+                
+                <img src="Escape/draft.png" alt="Artwork 1">
+                <img src="Escape/render.png" alt="Artwork 2">
+            </div>
+
+            
+
+            <div class="art-grid">
+                <img
+                    class="full-width"
+                    src="Escape/banner.png"
+                    alt="Final environment illustration"
+                >
+            </div>
+
+            <p>
+                The final escape room will be set on hotel, thus for splash I used supernatural hotel background.
+            </p>
+
+
+
+        </section>
+
+        <section class="project" id="project-one">
+            <h2>UNDERWORLD'S BEATBOXING</h2>
+
+            <p>
+                Two player Taiko-Style Rhythm game featuring two underworld boxers who fights for entertaining the loud crowd.
+                <br> Game made through Java.
+            </p>
+
+            <div class="art-grid">
+                <img
+                    class="full-width"
+                    src="personal/play.gif"
+                    alt="Final environment illustration"
+                >
+
+                <div class="art-gridnew">
+                    <img src="personal/sprite.png" alt="Artwork 1">
+                    <img src="personal/sprite (1).png" alt="Artwork 1">
+                </div>
+
+                <div class="art-grid">
+                    <img src="personal/title (1).png" alt="Artwork 1">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 Jaden Bae. All rights reserved.
+    </footer>
+
+    <script>
+        // Shared dropdown behavior. Edit page destinations in the HTML above.
+        // Clicking a main label follows its href. Hover or keyboard focus opens its list.
+        const dropdowns = [...document.querySelectorAll(".has-dropdown")];
+
+        function setOpen(item, open) {
+            item.querySelector(".menu-button")
+                .setAttribute("aria-expanded", String(open));
+            item.querySelector(".dropdown").hidden = !open;
+        }
+
+        function closeAll(except = null) {
+            dropdowns.forEach(item => {
+                if (item !== except) setOpen(item, false);
+            });
+        }
+
+        function openDropdown(item) {
+            closeAll(item);
+            setOpen(item, true);
+        }
+
+        dropdowns.forEach(item => {
+            const trigger = item.querySelector(".menu-button");
+
+            item.addEventListener("pointerenter", event => {
+                if (event.pointerType === "mouse") openDropdown(item);
+            });
+
+            item.addEventListener("pointerleave", event => {
+                if (
+                    event.pointerType === "mouse" &&
+                    !item.contains(document.activeElement)
+                ) setOpen(item, false);
+            });
+
+            item.addEventListener("focusin", () => openDropdown(item));
+
+            item.addEventListener("focusout", event => {
+                if (!item.contains(event.relatedTarget)) setOpen(item, false);
+            });
+
+            item.addEventListener("keydown", event => {
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    trigger.focus();
+                    setOpen(item, false);
+                }
+
+                if (event.key === "ArrowDown" && event.target === trigger) {
+                    event.preventDefault();
+                    openDropdown(item);
+                    item.querySelector(".dropdown a")?.focus();
+                }
+            });
+
+            item.querySelectorAll(".dropdown a").forEach(link => {
+                link.addEventListener("click", () => setOpen(item, false));
+            });
+        });
+
+        document.addEventListener("click", event => {
+            if (!event.target.closest(".has-dropdown")) closeAll();
+        });
+    </script>
+</body>
+</html>

@@ -3,132 +3,645 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RuffleDoritoRanch</title>
-    <link rel="icon" type="image/x-icon" href="misc/favicon.ico">
+
+    <!-- EDIT: Browser tab title for this page. -->
+    <title>Page Title — Jaden Bae</title>
+    <link rel="icon" href="misc/favicon.ico">
+
     <style>
-        /* Light mode (default) */
-        body {
-        background-color: white;
-        color: black;
-        font-family: Helvetica, Arial, sans-serif;
+        * {
+            box-sizing: border-box;
         }
 
-        /* Dark mode – system controlled */
-        @media (prefers-color-scheme: dark) {
-        body {
-            background-color: #111;
-            color: #eee;
+        html {
+            color-scheme: dark;
+            scrollbar-gutter: stable;
         }
 
-        nav a {
-            color: #eee;
-        }
-
-        .logo img {
-            filter: invert(1);
-        }
-        }
-
-        @media (prefers-color-scheme: light) {
-        nav a {
-            color: #000000;
-        }
-        }
-
-        body {
-            font-family: Helvetica, Arial, sans-serif;
-        }
-        
         body {
             margin: 0;
-            padding: 0;
-        }
-
-        header {
+            min-height: 100vh;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px;
+            flex-direction: column;
+            background: #111;
+            color: #eee;
+            font-family: Helvetica, Arial, sans-serif;
         }
 
-        .logo img {
-            height: 50px;
-        }
-
-        nav a {
-            margin-left: 20px;
+        a {
+            color: inherit;
             text-decoration: none;
         }
 
-        .home {
-            padding: 40px;
+        /* Shared header: matches index.html. */
+        header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 16px 24px;
+            font-family: Helvetica, Arial, sans-serif;
+            font-size: 16px;
         }
 
-        .home-content h1 {
-            font-size: 2em;
+        .site-title {
+            margin: 0 0 10px;
+            line-height: 0;
+
         }
+
+        .site-title a {
+            display: block;
+        }
+
+        .site-title img {
+            display: block;
+            width: 300px;
+            max-width: calc(100vw - 32px);
+            height: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        .details {
+            margin: 0 0 20px;
+            font-size: 12px;
+            font-weight: normal;
+            letter-spacing: 2px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .menu > li {
+            position: relative;
+        }
+
+        .menu > li > a,
+        .menu-button {
+            display: block;
+            padding: 10px 0;
+            border: none;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .menu > li > a:hover,
+        .menu-button:hover {
+            color: #aaa;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: max-content;
+            min-width: 230px;
+            max-width: calc(100vw - 32px);
+            margin: 0;
+            padding: 8px 0;
+            list-style: none;
+            background: #111;
+            color: #eee;
+        }
+
+        .dropdown[hidden] {
+            display: none;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 12px 16px;
+            font-size: 14px;
+        }
+
+        .dropdown a:hover,
+        .dropdown a:focus-visible {
+            text-decoration: underline;
+        }
+
+
+
+        /* Centered content area, with left-aligned contents */
+        .content {
+            flex: 1;
+            width: calc(100% - 64px);
+            max-width: 140vh;
+            margin: 0 auto;
+            padding: 48px 0 80px;
+            text-align: left;
+        }
+
+        .project {
+            margin-bottom: 72px;
+            scroll-margin-top: 32px;
+        }
+
+        .project:last-child {
+            margin-bottom: 0;
+        }
+
+        .project h1 {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 0.67em 0;
+        }
+
+        .project h2 {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0.83em 0;
+        }
+
+        .project h3 {
+            font-size: 1.17em;
+            font-weight: bold;
+            margin: 1em 0;
+        }
+
+        .project p {
+            max-width: 700px;
+            margin: 0 0 28px;
+            color: #bbb;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .art-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+        }
+
+        .art-grid img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Replace these sample blocks with your images */
+        .placeholder {
+            display: grid;
+            place-items: center;
+            aspect-ratio: 16 / 9;
+            padding: 24px;
+            background: #252525;
+            color: #888;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        footer {
+            padding: 30px 16px;
+            color: #888;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .site-title img {
+                width: 250px;
+            }
+
+            .details {
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
+
+            .menu {
+                gap: 24px;
+                font-size: 14px;
+            }
+
+            .dropdown {
+                min-width: 180px;
+            }
+
+            .content {
+                width: calc(100% - 32px);
+                padding-top: 32px;
+            }
+
+            .project h2 {
+                font-size: 24px;
+            }
+
+            .art-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .art-gridnew {
+            padding: 30px 0px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            align-items: start;
+        }
+
+        .art-gridnew img {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+
     </style>
 </head>
-<body>
-    <header>
-        <!-- Logo -->
-        <a href="index.html" class="logo">
-            <img src="misc/logo.png" alt="Jaden Bae Logo">
-        </a>
 
-        <!-- Navigation -->
-        <nav>
-            <a href="index.html">HOME</a>
-            <a href="contact.html">ABOUT</a>
+<body>
+    <!-- SHARED HEADER: Keep labels, links, and header styles consistent across pages.
+         Main links open pages. A #fragment targets a matching id on that page.
+         Edit the dropdown links below when you add or rename project sections. -->
+    <header>
+        <h1 class="site-title">
+            <a href="index.html">
+                <img src="misc/logo.png" alt="Jaden Bae">
+            </a>
+        </h1>
+
+        <p class="details">
+            Visual Development and Illustration
+        </p>
+
+        <nav aria-label="Main navigation">
+            <ul class="menu">
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li class="has-dropdown">
+                    <a
+                        class="menu-button"
+                        href="concept.html"
+                        aria-expanded="false"
+                        aria-controls="visdev-menu"
+                    >
+                        Projects
+                    </a>
+
+                    <ul id="visdev-menu" class="dropdown" hidden>
+                        <li>
+                            <a href="concept.html#capital">Capital Financial Services</a>
+                        </li>
+                        <li>
+                            <a href="concept.html#triathlon">Sperm Racing - Triathlon</a>
+                        </li>
+                        <li>
+                            <a href="concept.html#worldbuilding">Other Worldbuilding Projects</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="has-dropdown">
+                    <a
+                        class="menu-button"
+                        href="misc.html"
+                        aria-expanded="false"
+                        aria-controls="misc-menu"
+                    >
+                        Misc
+                    </a>
+
+                    <ul id="misc-menu" class="dropdown" hidden>
+                        <li><a href="misc.html#lighting">MAYA 3D Lighting</a></li>
+                        <li><a href="misc.html#etc games">Etc Games</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="contact.html">About</a>
+                </li>
+            </ul>
         </nav>
     </header>
 
-    <section class="home">
-        <div class="home-content">
-            <h1> 
-                <ul id="gallery"></ul>
+    <!-- PAGE CONTENT: Replace or duplicate these project sections.
+         EDIT: Each section id must match its dropdown link fragment.
+         Example: concept.html#project-one points to id="project-one" in concept.html. -->
+    <main class="content">
+        <section class="project" id="captial">
+            <h1>CAPITAL FINANCIAL SERVICES</h1>
 
-                    <script>
-                    const images = [
-                        "concept/finalillustration.png",
-                        "concept/exterior.png",
-                        "concept/environment.png",
-                        "concept/-1.png",
-                        "concept/-2.png",
-                        "concept/shark.png",
-                        "concept/exp1.png",
-                        "concept/exp2.png",
-                        "concept/designghost.png",
-                        "concept/FF.png",
-                    ];
+            <p>
+                Personal Project: Fictional Preditory Loan Business set in Jamaica, Queens, NYC. <br>
+                Imagining the boss as Loan Shark and the boy that works there due to debt. <br>
+            </p>
 
-                    const gallery = document.getElementById("gallery");
+            <div class="art-grid">
+                <img
+                    class="full-width"
+                    src="concept/finalillustration.png"
+                    alt="Final environment illustration"
+                >
 
-                    for (let i = 0; i < images.length; i++) {
-                        const img = document.createElement("img");
-                        img.src = images[i];
-                        img.style.width = "1300px";
-                        gallery.appendChild(img);
-                    }
-                    </script>
+                <img
+                    class="full-width"
+                    src="concept/exterior.png"
+                    alt="Final environment illustration"
+                >
 
-            </h1> <!-- text here-->
+                <img
+                    class="full-width"
+                    src="concept/environment.png"
+                    alt="Final environment illustration"
+                >
+            </div>
 
-            <h2>All concept art / visual development by me.</h2>
-        </div>
-        
-    </section>
+            <div class="art-gridnew">
+                <img src="concept/-3.png" alt="Artwork 1">
+                <img src="concept/-2.png" alt="Artwork 2">
+                <img src="concept/-1.png" alt="Artwork 3">
+            </div>
 
-    
+            <div class="art-grid">
+                <img
+                    class="full-width"
+                    src="concept/exp1.png"
+                    alt="Final environment illustration"
+                >
+
+                <img
+                    class="full-width"
+                    src="concept/exp2.png"
+                    alt="Final environment illustration"
+                >
+
+                <img
+                    class="full-width"
+                    src="concept/shark.png"
+                    alt="Final environment illustration"
+                >
+            </div>
+
+
+
+
+        </section>
+
+        <section class="project" id="triathlon">
+            <h1>SPERM RACING: TRIATHLON</h1>
+
+            <p>
+                Race of sperms to reach the egg. Designed characters based on cliches. <br>
+                Developed acid environment / how sperms manage to go through each different zone of track: Vagina and Cervix. Educational show.
+            </p>
+
+            <div class="art-grid">
+                <img
+                    class="full-width"
+                    src="Triathlon/Banner.png"
+                    alt="Final environment illustration"
+                >
+
+                <img
+                    class="full-width"
+                    src="Triathlon/vaginalcanal.png"
+                    alt="Final environment illustration"
+                >
+
+
+                <img
+                    class="full-width"
+                    src="Triathlon/aidstop.png"
+                    alt="Final environment illustration"
+                >
+
+                <img
+                    class="full-width"
+                    src="Triathlon/bike.png"
+                    alt="Final environment illustration"
+                >
+
+                <img
+                    class="full-width"
+                    src="Triathlon/char.png"
+                    alt="Final environment illustration"
+                >
+
+                <img
+                    class="full-width"
+                    src="Triathlon/earlychar.png"
+                    alt="Final environment illustration"
+                >
+
+            </div>
+
+            <p>
+                Early exporations of sperms. Inspired by AI generated fruit drama characters. Originally wanted to make it as reels type shorts on social media.
+            </p>
+
+        </section>
+
+        <section class="project" id="worldbuilding">
+            <h1>OTHER WORLD BUILDING PROJECTS</h1>
+
+            <p>
+                Few different micro-projects to set the world / give unique rules and feelings to each world.
+            </p>
+        </section>
+
+
+        <section class="project" id="project-one">
+            <h2>Our Summer at Portland, Oregon</h2>
+
+            <p>
+                Girl from Portland Oregon gets summer job at Carnival and convinces indoctrinated teen ringleader girl to escape from evil cult disguised as carnival. 
+                <br>Designed two environments: Carnival booth (middle of story) and Portland's skyline park (end).
+            </p>
+
+            <div class="art-grid">
+                <img
+                    class="full-width"
+                    src="OurSummer/Banner.png"
+                    alt="Final environment illustration"
+                >
+                
+                <img
+                    class="full-width"
+                    src="OurSummer/booth.png"
+                    alt="Final environment illustration"
+                >
+
+                <img
+                    class="full-width"
+                    src="OurSummer/park.png"
+                    alt="Final environment illustration"
+                >
+
+                <img
+                    class="full-width"
+                    src="OurSummer/Fin.png"
+                    alt="Final environment illustration"
+                >
+
+                <p>
+                Girl from Portland Oregon gets summer job at Carnival and convinces indoctrinated teen ringleader girl to escape from evil cult disguised as carnival. 
+                This is Portland's skyline park where they look at sky and story ends; with various park creatures I designed.
+                </p>
+
+            </div>
+        </section>
+
+        <section class="project" id="project-one">
+            <h2>Grind Fiction: Prometheus vs Zeus, Steal the Energy</h2>
+
+            <p>
+                Y2K Tokyo street culture combined with Greek Myth world.
+                <br>Designed how Mt. Olympus overall city would look like when combining greek architecture with grind fiction aesthetic.
+                <br>Also designed Zeus, the evil corporation boss that keeps energy from residents.
+            </p>
+
+            <div class="art-grid">
+                <img
+                    class="full-width"
+                    src="GrindFiction/Banner.png"
+                    alt="Final environment illustration"
+                >
+
+                <img
+                    class="full-width"
+                    src="GrindFiction/ART-207 Group Project (1).png"
+                    alt="Final environment illustration"
+                >
+
+                <img
+                    class="full-width"
+                    src="GrindFiction/ART-207 Group Project (2).png"
+                    alt="Final environment illustration"
+                >
+
+                <img
+                    class="full-width"
+                    src="GrindFiction/ART-207 Group Project (4).png"
+                    alt="Final environment illustration"
+                >
+
+            </div>
+        </section>
+
+        <section class="project" id="project-one">
+            <h2>Isle BaDump</h2>
+
+            <p>
+                Reality show contestants who expect to participate in a luxurious island mating reality show end up in an 
+                alternative show that takes place on an island full of trash and drama. Direct cause of environment pollution; pacific ocean's trash islands.
+                <br>Designed combining reality show props with dumpster aesthetic & how contestants would live.
+            </p>
+
+            <div class="art-grid">
+                <img
+                    class="full-width"
+                    src="Badump/Banner.png"
+                    alt="Final environment illustration"
+                >
+
+                <img
+                    class="full-width"
+                    src="Badump/Detail.png"
+                    alt="Final environment illustration"
+                >
+
+                
+            </div>
+
+
+            <p>
+                Two islands, one for girl contestants to sleep in and another for guy contestants to sleep; both on top of trash mountains!
+            </p>
+
+        </section>
+    </main>
+
+    <footer>
+        © 2026 Jaden Bae. All rights reserved.
+    </footer>
 
     <script>
-    window.addEventListener("load", () => {
-        if (location.hash === "#img5") {
-            const images = document.querySelectorAll("#gallery img");
-            images[5]?.scrollIntoView({ behavior: "smooth" });
-        }
-    });
-    </script>
+        // Shared dropdown behavior. Edit page destinations in the HTML above.
+        // Clicking a main label follows its href. Hover or keyboard focus opens its list.
+        const dropdowns = [...document.querySelectorAll(".has-dropdown")];
 
+        function setOpen(item, open) {
+            item.querySelector(".menu-button")
+                .setAttribute("aria-expanded", String(open));
+            item.querySelector(".dropdown").hidden = !open;
+        }
+
+        function closeAll(except = null) {
+            dropdowns.forEach(item => {
+                if (item !== except) setOpen(item, false);
+            });
+        }
+
+        function openDropdown(item) {
+            closeAll(item);
+            setOpen(item, true);
+        }
+
+        dropdowns.forEach(item => {
+            const trigger = item.querySelector(".menu-button");
+
+            item.addEventListener("pointerenter", event => {
+                if (event.pointerType === "mouse") openDropdown(item);
+            });
+
+            item.addEventListener("pointerleave", event => {
+                if (
+                    event.pointerType === "mouse" &&
+                    !item.contains(document.activeElement)
+                ) setOpen(item, false);
+            });
+
+            item.addEventListener("focusin", () => openDropdown(item));
+
+            item.addEventListener("focusout", event => {
+                if (!item.contains(event.relatedTarget)) setOpen(item, false);
+            });
+
+            item.addEventListener("keydown", event => {
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    trigger.focus();
+                    setOpen(item, false);
+                }
+
+                if (event.key === "ArrowDown" && event.target === trigger) {
+                    event.preventDefault();
+                    openDropdown(item);
+                    item.querySelector(".dropdown a")?.focus();
+                }
+            });
+
+            item.querySelectorAll(".dropdown a").forEach(link => {
+                link.addEventListener("click", () => setOpen(item, false));
+            });
+        });
+
+        document.addEventListener("click", event => {
+            if (!event.target.closest(".has-dropdown")) closeAll();
+        });
+    </script>
 </body>
 </html>

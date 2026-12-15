@@ -1,156 +1,423 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RuffleDoritoRanch</title>
-    <link rel="icon" type="image/x-icon" href="misc/favicon.ico">
+
+    <title>About — Jaden Bae</title>
+    <link rel="icon" href="misc/favicon.ico">
+
     <style>
-        /* Light mode (default) */
-        body {
-        background-color: white;
-        color: black;
-        font-family: Helvetica, Arial, sans-serif;
+        * {
+            box-sizing: border-box;
         }
 
-        /* Dark mode – system controlled */
-        @media (prefers-color-scheme: dark) {
-        body {
-            background-color: #111;
-            color: #eee;
+        html {
+            color-scheme: dark;
         }
 
-        nav a {
-            color: #eee;
-        }
-
-        .logo img {
-            filter: invert(1);
-        }
-
-        .social-icon-img{
-            filter: invert(1);
-        }
-
-        
-        }
-
-        @media (prefers-color-scheme: light) {
-        nav a {
-            color: #000000;
-        }
-        
-        .bottom-image{
-            filter: invert(1);
-        }
-
-        }
-
-
-
-        body {
-            font-family: Helvetica, Arial, sans-serif;
-        }
         body {
             margin: 0;
-            padding: 0;
-        }
-
-        header {
+            min-height: 300vh;
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px;
+            flex-direction: column;
+            background: #111;
+            color: #eee;
+            font-family: Helvetica, Arial, sans-serif;
         }
 
-        .logo img {
-            height: 50px;
-        }
-
-        nav a {
-            margin-left: 20px;
+        a {
+            color: inherit;
             text-decoration: none;
         }
 
-        /* Bottom fixed image */
-        .bottom-image {
-            bottom: 0;
-            left: 0;
+        /* Centered logo, subtitle, and navigation */
+        header {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 32px 16px 24px;
+        }
+
+        .site-title {
+            margin: 0 0 10px;
+            line-height: 0;
+
+        }
+
+        .site-title a {
+            display: block;
+        }
+
+        .site-title img {
+            display: block;
+            width: 300px;
+            max-width: calc(100vw - 32px);
+            height: auto;
+            filter: brightness(0) invert(1);
+        }
+
+        .details {
+            margin: 0 0 20px;
+            font-size: 12px;
+            font-weight: normal;
+            letter-spacing: 2px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
             margin: 0;
             padding: 0;
-            width: 100%;
-            z-index: 1;           /* behind header, above body */
-            pointer-events: none; /* clicks pass through */
+            list-style: none;
         }
 
-        .home {
-            padding: 40px;
+        .menu > li {
+            position: relative;
         }
 
-        .home-content h1 {
+        .menu > li > a,
+        .menu-button {
+            display: block;
+            padding: 10px 0;
+            border: none;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .menu > li > a:hover,
+        .menu-button:hover {
+            color: #aaa;
+        }
+
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: max-content;
+            min-width: 230px;
+            max-width: calc(100vw - 32px);
+            margin: 0;
+            padding: 8px 0;
+            list-style: none;
+            background: #111;
+        }
+
+        .dropdown[hidden] {
+            display: none;
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 12px 16px;
+            font-size: 14px;
+        }
+
+        .dropdown a:hover,
+        .dropdown a:focus-visible {
+            text-decoration: underline;
+        }
+
+        /* Centered content area, left-aligned text */
+        .content {
+            flex: 1;
+            width: calc(100% - 64px);
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 48px 0 64px;
+            text-align: left;
+        }
+
+        .about {
+            font-family: Helvetica, Arial, sans-serif;
+        }
+
+        .about h1 {
             font-size: 2em;
+            font-weight: bold;
+            margin: 0.67em 0;
         }
+
+        .about h2 {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0.83em 0;
+        }
+
+        .about h3 {
+            font-size: 1.17em;
+            font-weight: bold;
+            margin: 1em 0;
+        }
+
+        .about .contact-text {
+            margin-top: 32px;
+        }
+
+        .contact-text a {
+            color: #eee;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* Social links */
+        .social-icons {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .social-icons a {
+            display: inline-block;
+
+        }
+
+
+        .social-icon-img {
+            display: block;
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        /* Full-width splash artwork */
+        .bottom-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 0;
+            pointer-events: none;
+
+        }
+
+        footer {
+            padding: 30px 16px;
+            color: #888;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .site-title img {
+                width: 250px;
+            }
+
+            .details {
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
+
+            .menu {
+                gap: 24px;
+                font-size: 14px;
+            }
+
+            .dropdown {
+                min-width: 180px;
+            }
+
+            .content {
+                width: calc(100% - 32px);
+                padding: 32px 0 48px;
+            }
+
+            .about h2 {
+                font-size: 28px;
+            }
+
+            .about p {
+                font-size: 16px;
+            }
+        }
+
     </style>
 </head>
+
 <body>
     <header>
-        <!-- Logo -->
-        <a href="index.html" class="logo">
-            <img src="misc/logo.png" alt="Jaden Bae Logo">
-        </a>
+        <h1 class="site-title">
+            <a href="index.html">
+                <img src="misc/logo.png" alt="Jaden Bae">
+            </a>
+        </h1>
 
-        <!-- Navigation -->
-        <nav>
-            <a href="index.html">HOME</a>
-            <a href="contact.html">ABOUT</a>
+        <p class="details">
+            Visual Development and Illustration
+        </p>
+
+        <nav aria-label="Main navigation">
+            <ul class="menu">
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+
+                <li class="has-dropdown">
+                    <a
+                        class="menu-button"
+                        href="concept.html"
+                        aria-expanded="false"
+                        aria-controls="visdev-menu"
+                    >
+                        Projects
+                    </a>
+
+                    <ul id="visdev-menu" class="dropdown" hidden>
+                        <li>
+                            <a href="concept.html#capital">Capital Financial Services</a>
+                        </li>
+                        <li>
+                            <a href="concept.html#triathlon">Sperm Racing - Triathlon</a>
+                        </li>
+                        <li>
+                            <a href="concept.html#worldbuilding">Other Worldbuilding Projects</a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="has-dropdown">
+                    <a
+                        class="menu-button"
+                        href="misc.html"
+                        aria-expanded="false"
+                        aria-controls="misc-menu"
+                    >
+                        Misc
+                    </a>
+
+                    <ul id="misc-menu" class="dropdown" hidden>
+                        <li><a href="misc.html#lighting">MAYA 3D Lighting</a></li>
+                        <li><a href="misc.html#etc games">Etc Games</a></li>
+                    </ul>
+                </li>
+
+                <li>
+                    <a href="contact.html">About</a>
+                </li>
+            </ul>
         </nav>
     </header>
 
-    <section class="home">
-
-        <div class="home-content">
-            <h1> Hi! I am Jaden Bae! </h1> <!-- text here-->
+    <main class="content">
+        <section class="about">
+            <h1> Hi! I am Jaden Bae! </h1>
             <h2>I am student at University of Southern California's School of Cinematic Arts</h2>
             <h2>I am currently Sophomore in Game Art BFA program.</h2>
-            
+
             <h3>
                 <br>
                 Please reach me out through either email jadenbae@usc.edu
                 <br>
             </h3>
-        </div>
 
-        
-        
-        <style>
-        .social-icon-img {
-            width: 30px;
-            height: 30px;
-            object-fit: contain;
-            display: block;
+            <div class="social-icons">
+                <a
+                    href="https://www.instagram.com/ruffledoritoranch/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <img
+                        src="contact/instagram.svg"
+                        alt="Instagram"
+                        class="social-icon-img"
+                    >
+                </a>
+
+                <a
+                    href="https://www.linkedin.com/in/jaden-bae-76662b381/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <img
+                        src="contact/linkedin.svg"
+                        alt="LinkedIn"
+                        class="social-icon-img"
+                    >
+                </a>
+            </div>
+        </section>
+    </main>
+
+    
+
+    <footer>
+        © 2026 Jaden Bae. All rights reserved.
+    </footer>
+
+
+    <script>
+        // Shared dropdown behavior. Edit page destinations in the HTML above.
+        // Clicking a main label follows its href. Hover or keyboard focus opens its list.
+        const dropdowns = [...document.querySelectorAll(".has-dropdown")];
+
+        function setOpen(item, open) {
+            item.querySelector(".menu-button")
+                .setAttribute("aria-expanded", String(open));
+            item.querySelector(".dropdown").hidden = !open;
         }
 
-        .social-icons a {
-            margin: 0 2px;
-            display: inline-block;
+        function closeAll(except = null) {
+            dropdowns.forEach(item => {
+                if (item !== except) setOpen(item, false);
+            });
         }
-        </style>
 
-        <div class="social-icons">
-            <a href="https://www.instagram.com/ruffledoritoranch/" target="_blank">
-                <img src="contact/instagram.svg" alt="Instagram" class="social-icon-img" />
-            </a>
-            <a href="https://www.linkedin.com/in/jaden-bae-76662b381/" target="_blank">
-                <img src="contact/linkedin.svg" alt="GitHub" class="social-icon-img" />
-            </a>
-        </div>
-    </section>
+        function openDropdown(item) {
+            closeAll(item);
+            setOpen(item, true);
+        }
 
+        dropdowns.forEach(item => {
+            const trigger = item.querySelector(".menu-button");
 
-    <!-- Bottom image -->
-    <!--<img src="home/splashart.png" alt="Background Art" class="bottom-image"> -->
+            item.addEventListener("pointerenter", event => {
+                if (event.pointerType === "mouse") openDropdown(item);
+            });
 
+            item.addEventListener("pointerleave", event => {
+                if (
+                    event.pointerType === "mouse" &&
+                    !item.contains(document.activeElement)
+                ) setOpen(item, false);
+            });
+
+            item.addEventListener("focusin", () => openDropdown(item));
+
+            item.addEventListener("focusout", event => {
+                if (!item.contains(event.relatedTarget)) setOpen(item, false);
+            });
+
+            item.addEventListener("keydown", event => {
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    trigger.focus();
+                    setOpen(item, false);
+                }
+
+                if (event.key === "ArrowDown" && event.target === trigger) {
+                    event.preventDefault();
+                    openDropdown(item);
+                    item.querySelector(".dropdown a")?.focus();
+                }
+            });
+
+            item.querySelectorAll(".dropdown a").forEach(link => {
+                link.addEventListener("click", () => setOpen(item, false));
+            });
+        });
+
+        document.addEventListener("click", event => {
+            if (!event.target.closest(".has-dropdown")) closeAll();
+        });
+    </script>
 </body>
 </html>
